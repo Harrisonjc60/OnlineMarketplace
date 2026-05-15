@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Checkout</h1>
+
+
+<form method="POST">
+
+    <!-- Name -->
+    <div class ="product-box">
+        <label>Full Name:</label>
+        <input type="text" name="name" required>
+    </div>
+
+    <br>
+
+    <!-- Address -->
+    <div class ="product-box">
+        <label>Address:</label>
+        <input type="text" name="address" required>
+    </div>
+
+    <br>
+
+    <!-- Card Number -->
+    <div class ="product-box">
+        <label>Card Number:</label>
+        <input type="text" name="card" placeholder="(1234 5678 9012 3456)" required>
+    </div>
+
+    <br>
+
+    <button type="submit">Confirm Payment</button>
+
+</form>
+
+
+{% if success %}
+    <p style="color:green;">Payment successful! Your order has been placed.</p>
+{% endif %}
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<div class="bottom-navigation">
+    <a href="{{ url_for('basketPage') }}">Back to Basket</a>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="product-box">
+
+    <div class="image-container">
+    <img src="{{ url_for('static', filename=item.image) }}" class="product-image">
+    </div>
+
+    <h2>{{ item.name }}</h2>
+    <p>{{ item.description }}</p>
+    <h2>£{{ item.price }}</h2>
+
+    
+        <br></br>
+            <p>{{ item.information }}</p>
+            <i>Environmental Impact: {{ item.impact }}kg CO2</i>
+
+        <form method="POST">
+            {{ form.csrf_token }}
+
+            {{ form.opinion.label }}
+            {{ form.opinion() }}
+
+            <input type="hidden" name="item_id" value="{{ item.id }}">
+
+            {{ form.submit(value="Add to Basket") }}
+        </form>
+        
+    </div>
+
+<div class="bottom-navigation">
+    <a href="{{ url_for('galleryPage') }}">Back</a>
+</div>
+
+{% endblock %}

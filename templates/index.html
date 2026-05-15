@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Tech Marketplace</h1>
+
+<form method="GET">
+    <label>Sort by:</label>
+
+    <select name="sort" onchange="this.form.submit()">
+        <option value="id" {% if request.args.get('sort') == 'id' %}selected{% endif %}>Relevance</option>
+        <option value="name" {% if request.args.get('sort') == 'name' %}selected{% endif %}>Name</option>
+        <option value="price" {% if request.args.get('sort') == 'price' %}selected{% endif %}>Price</option>
+        <option value="impact" {% if request.args.get('sort') == 'impact' %}selected{% endif %}>Environmental Impact</option>
+    </select>
+</form>
+
+{% for item in items %}
+    <div class ="product-box">
+        <h2>{{ item.name }}</h2>
+        <p><strong>Price:</strong> £{{ item.price }}</p>
+
+        <a href="{{ url_for('singleItem', item_id=item.id) }}">
+        <img src="{{ url_for('static', filename=item.image) }}" width="200">
+        </a>
+
+        <p>{{ item.description }}</p>
+
+
+        <form method="POST">
+            {{ form.csrf_token }}
+
+            {{ form.opinion.label }}
+            {{ form.opinion() }}
+
+            <input type="hidden" name="item_id" value="{{ item.id }}">
+
+            {{ form.submit(value="Add to Basket") }}
+        </form>
+    </div>
+    <hr>
+
+{% endfor %}
+    <div class="bottom-navigation">
+
+        <a href="{{ url_for('basketPage') }}">Go to Basket</a>
+
+    </div>
+
+{% endblock %}
